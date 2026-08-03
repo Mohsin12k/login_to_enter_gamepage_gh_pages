@@ -1,0 +1,172 @@
+@import 'tailwindcss';
+
+/* custom height and width is for logo */
+.custom-h-w {
+    width: clamp(68px, min(5vw, 8vh), 105px);
+    height: clamp(68px, min(5vw, 8vh), 105px);
+}
+
+/* move the label up of both inputs on focus */
+.custom-move-label {
+    padding-top: 10px;
+    transition: all 0.2s ease-in-out;
+}
+
+.custom-email-container:focus-within > .custom-move-label,
+.custom-email-container:hover > .custom-move-label {
+    padding-top: 0px;
+    font-size: 14px;
+}
+
+.custom-password-container:focus-within > .custom-move-label,
+.custom-password-container:hover > .custom-move-label {
+    padding-top: 0px;
+    font-size: 14px;
+}
+
+/* keeping them up both email and password */
+.keepUp {
+    padding-top: 0px;
+    font-size: 14px;
+}
+
+/* custom block and hidden classes */
+
+.custom-block {
+    width: 30%;
+    height: 65%;
+    transform: scale(1);
+    transform-origin: center;
+    transition: all 0.3s ease-in-out;
+}
+
+.custom-hidden {
+    width: 0;
+    height: 0;
+    transform: scale(0);
+    transform-origin: center;
+    transition: all 0.3s ease-in-out;
+}
+
+/* animation after / before */
+
+.custom-rotate-after-720 {
+    animation: rotate-720 0.6s ease-in-out;
+}
+.custom-rotate-before-720 {
+    animation: rotate-before-reverse-720 0.6s ease-in-out;
+}
+
+.custom-rotate-after-720:focus::after,
+.custom-rotate-after-720:hover::after
+{
+    box-shadow: 0px 0px 20px 2px #333;
+    animation: rotate-after-forward-720 0.6s ease-in-out;
+}
+.custom-rotate-before-720:focus::before,
+.custom-rotate-before-720:hover::before
+ {
+    box-shadow: 0px 0px 20px 2px #333;
+    animation: rotate-before-reverse-720 0.6s ease-in-out;
+}
+
+/* History page force to be more wider */
+
+.custom-more-width {
+    width: 35%!important;
+}
+
+.custom-remove-w-h {
+    width: 0;
+    height: 0;
+}
+
+/* keyframes */
+
+@keyframes rotate-after-forward-720 {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(720deg);
+    }
+}
+@keyframes rotate-before-reverse-720 {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(-720deg);
+    }
+}
+
+@media screen and (min-width: 300px) and (max-width: 500px ){
+    .custom-header-selector-txt {
+        display: none!important;
+    }
+
+    .custom-header-article-2 {
+        display: flex!important;
+        justify-content: end!important;
+        align-items: center!important;
+        padding-right: 20px!important;
+    }
+}
+
+/* logo media */
+@media screen and (max-width: 700px) {
+    .custom-h-w {
+        display: none;
+    }
+
+    .custom-center-txt-btn {
+        width: 100%!important;
+    }
+}
+
+@media screen and (min-width: 800px) and (max-width:1000px) {
+    .custom-h-w {
+        margin-top: 30px;
+    }
+}
+
+@media screen and (max-width: 930px) {
+    .custom-center-txt-btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 70%;
+    }
+}
+
+@media screen and (max-width: 970px) {
+    .custom-center-txt-btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 70%;
+    }
+
+   .custom-block {
+        width: 60%;
+        height: 65%;
+        transform: scale(1);
+        transform-origin: center;
+        transition: all 0.3s ease-in-out;
+}
+
+    .custom-hidden {
+        width: 0;
+        height: 0;
+        transform: scale(0);
+        transform-origin: center;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .custom-after-before-width::after,
+    .custom-after-before-width::before {
+        width: 50%;
+        margin-right: 20%;
+    }
+
+}
